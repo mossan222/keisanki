@@ -109,25 +109,30 @@ export const Lec10CacheAnim: React.FC = () => {
           </div>
 
           {/* 経路アニメーションSVG */}
-          <svg viewBox="0 0 640 120" width="100%" style={{ background: '#f8fafc', borderRadius: 12, border: '1.5px solid #cbd5e1' }}>
-            <rect x="20" y="34" width="100" height="52" rx="10" fill="#0f172a" />
-            <text x="70" y="65" textAnchor="middle" fill="#fff" fontWeight="900" fontSize="14">CPU</text>
+          <div>
+            <div className="svg-scroll-hint">← 横にスクロールできます →</div>
+            <div className="svg-scroll-wrap">
+              <svg viewBox="0 0 640 120" width="100%" style={{ minWidth: 480, display: 'block', background: '#f8fafc', borderRadius: 12, border: '1.5px solid #cbd5e1' }}>
+                <rect x="20" y="34" width="100" height="52" rx="10" fill="#0f172a" />
+                <text x="70" y="65" textAnchor="middle" fill="#fff" fontWeight="900" fontSize="14">CPU</text>
 
-            <rect x="220" y="16" width="150" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2.5" />
-            <text x="295" y="36" textAnchor="middle" fill="#0369a1" fontWeight="900" fontSize="12">キャッシュ (Tc={tc}ns)</text>
-            <text x="295" y="52" textAnchor="middle" fill="#0284c7" fontWeight="800" fontSize="10.5">
-              ヒット率 {(Math.max(0, Math.min(1, displayPh)) * 100).toFixed(0)}%
-            </text>
+                <rect x="220" y="16" width="150" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2.5" />
+                <text x="295" y="36" textAnchor="middle" fill="#0369a1" fontWeight="900" fontSize="12">キャッシュ (Tc={tc}ns)</text>
+                <text x="295" y="52" textAnchor="middle" fill="#0284c7" fontWeight="800" fontSize="10.5">
+                  ヒット率 {(Math.max(0, Math.min(1, displayPh)) * 100).toFixed(0)}%
+                </text>
 
-            <rect x="440" y="58" width="176" height="46" rx="10" fill="#fef3c7" stroke="#f59e0b" strokeWidth="2.5" />
-            <text x="528" y="79" textAnchor="middle" fill="#b45309" fontWeight="900" fontSize="12">主記憶 (Tm={tm}ns)</text>
-            <text x="528" y="95" textAnchor="middle" fill="#d97706" fontWeight="800" fontSize="10.5">
-              ミス率 {(Math.max(0, Math.min(1, 1 - displayPh)) * 100).toFixed(0)}%
-            </text>
+                <rect x="440" y="58" width="176" height="46" rx="10" fill="#fef3c7" stroke="#f59e0b" strokeWidth="2.5" />
+                <text x="528" y="79" textAnchor="middle" fill="#b45309" fontWeight="900" fontSize="12">主記憶 (Tm={tm}ns)</text>
+                <text x="528" y="95" textAnchor="middle" fill="#d97706" fontWeight="800" fontSize="10.5">
+                  ミス率 {(Math.max(0, Math.min(1, 1 - displayPh)) * 100).toFixed(0)}%
+                </text>
 
-            <path d="M120,48 L218,38" stroke="#0284c7" strokeWidth="3.5" fill="none" className="anim-dash-fast" />
-            <path d="M120,72 L438,82" stroke="#f59e0b" strokeWidth="3" fill="none" className="anim-dash" />
-          </svg>
+                <path d="M120,48 L218,38" stroke="#0284c7" strokeWidth="3.5" fill="none" className="anim-dash-fast" />
+                <path d="M120,72 L438,82" stroke="#f59e0b" strokeWidth="3" fill="none" className="anim-dash" />
+              </svg>
+            </div>
+          </div>
 
           <div className="decomp-box">
             <div className="decomp-hero">
@@ -163,7 +168,7 @@ export const Lec10CacheAnim: React.FC = () => {
       )}
 
       {tab === 'interleave' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+        <div className="auto-grid-cards">
           <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#fff7ed' }}>
             <strong style={{ color: '#c2410c' }}>通常アクセス（1バンク・逐次）</strong>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 3, marginTop: 10 }}>
@@ -224,18 +229,18 @@ export const Lec10CacheAnim: React.FC = () => {
       )}
 
       {tab === 'policy' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+        <div className="auto-grid-cards">
           <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#f8fafc' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <strong>追い出し方式（A→B→C→A→新D）</strong>
               <div style={{ display: 'flex', gap: 4 }}>
                 <button type="button" className={`sim-tab ${evictAlgo === 'LRU' ? 'active' : ''}`} onClick={() => setEvictAlgo('LRU')}>LRU</button>
                 <button type="button" className={`sim-tab ${evictAlgo === 'FIFO' ? 'active' : ''}`} onClick={() => setEvictAlgo('FIFO')}>FIFO</button>
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
               {evictionTrace.slotsAfter.map((s) => (
-                <div key={s} style={{ flex: 1, textAlign: 'center', padding: '10px 6px', borderRadius: 8, border: '2px solid #0f172a', background: '#fff', fontWeight: 900, fontSize: '0.82rem' }}>
+                <div key={s} style={{ flex: '1 1 70px', textAlign: 'center', padding: '10px 6px', borderRadius: 8, border: '2px solid #0f172a', background: '#fff', fontWeight: 900, fontSize: '0.8rem' }}>
                   {s}
                 </div>
               ))}
@@ -246,9 +251,9 @@ export const Lec10CacheAnim: React.FC = () => {
           </div>
 
           <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#f8fafc' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <strong>書込み方式の比較</strong>
-              <div style={{ display: 'flex', gap: 4 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                 <button type="button" className={`sim-tab ${writeMode === 'back' ? 'active' : ''}`} onClick={() => setWriteMode('back')}>ライトバック</button>
                 <button type="button" className={`sim-tab ${writeMode === 'through' ? 'active' : ''}`} onClick={() => setWriteMode('through')}>ライトスルー</button>
               </div>

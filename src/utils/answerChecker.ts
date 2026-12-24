@@ -11,17 +11,23 @@ export function normalizeText(input: string): string {
     .replace(/　/g, ' ')
     .replace(/\s+/g, '')
     .replace(/[／]/g, '/')
-    .replace(/[‐‑–—ー－]/g, (ch) => (ch === 'ー' ? 'ー' : '-'))
+    .replace(/[‐‑–—－]/g, '-')
     .replace(/[・．。、,]/g, '')
     .toLowerCase();
 }
 
-/** 用語記述・穴埋めテキストの正誤判定（別名許容・表記揺れ対応） */
+/** 語尾の長音（「カウンター」⇔「カウンタ」等）を吸収する比較キー */
+function stripTrailingMacron(s: string): string {
+  return s.replace(/ー+$/g, '');
+}
+
+/** 用語記述・穴埋めテキストの正誤判定（別名許容・語尾長音ゆれ・表記揺れ対応） */
 export function checkTermAnswer(userInput: string, expected: string, accept: string[] = []): boolean {
   const normUser = normalizeText(userInput);
   if (!normUser) return false;
+  const userNoMacron = stripTrailingMacron(normUser);
   const candidates = [expected, ...accept].map(normalizeText);
-  return candidates.includes(normUser);
+  return candidates.some((c) => c === normUser || (userNoMacron.length >= 2 && stripTrailingMacron(c) === userNoMacron));
 }
 
 /** 数値入力文字列から単位やカンマを除去して数値へ変換 */

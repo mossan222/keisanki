@@ -148,15 +148,17 @@ export const Lec12PipelineAnim: React.FC = () => {
           {hazardType === 'struct' && (
             <div style={{ border: '2px solid #dc2626', borderRadius: 12, padding: 14, background: '#fef2f2' }}>
               <strong style={{ color: '#b91c1c' }}>構造ハザード（ハードウェア資源の競合）</strong>
-              <div style={{ display: 'grid', gridTemplateColumns: '60px repeat(5, 1fr)', gap: 4, marginTop: 10 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 900 }}>命令1</span>
-                {['IF', 'RF', 'EX', 'MEM!', 'WB'].map((s, i) => (
-                  <div key={i} style={{ padding: 5, textAlign: 'center', borderRadius: 5, fontSize: '0.74rem', fontWeight: 900, background: s === 'MEM!' ? '#ef4444' : '#0284c7', color: '#fff' }}>{s}</div>
-                ))}
-                <span style={{ fontSize: '0.75rem', fontWeight: 900 }}>命令4</span>
-                {['', '', '', 'WAIT', 'IF!'].map((s, i) => (
-                  <div key={i} className={s === 'WAIT' ? 'anim-hazard' : undefined} style={{ padding: 5, textAlign: 'center', borderRadius: 5, fontSize: '0.74rem', fontWeight: 900, background: s === 'WAIT' ? '#f59e0b' : s === 'IF!' ? '#ef4444' : 'transparent', color: s ? '#fff' : 'transparent' }}>{s}</div>
-                ))}
+              <div style={{ overflowX: 'auto', marginTop: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '52px repeat(5, 1fr)', gap: 4, minWidth: 300 }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>命令1</span>
+                  {['IF', 'RF', 'EX', 'MEM!', 'WB'].map((s, i) => (
+                    <div key={i} style={{ padding: '5px 2px', textAlign: 'center', borderRadius: 5, fontSize: '0.7rem', fontWeight: 900, background: s === 'MEM!' ? '#ef4444' : '#0284c7', color: '#fff' }}>{s}</div>
+                  ))}
+                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>命令4</span>
+                  {['', '', '', 'WAIT', 'IF!'].map((s, i) => (
+                    <div key={i} className={s === 'WAIT' ? 'anim-hazard' : undefined} style={{ padding: '5px 2px', textAlign: 'center', borderRadius: 5, fontSize: '0.7rem', fontWeight: 900, background: s === 'WAIT' ? '#f59e0b' : s === 'IF!' ? '#ef4444' : 'transparent', color: s ? '#fff' : 'transparent' }}>{s}</div>
+                  ))}
+                </div>
               </div>
               <p style={{ fontSize: '0.84rem', marginTop: 10, color: '#991b1b' }}>同じメモリに2つの命令が同時アクセス！1クロック<strong>ストール（一時停止）</strong>で解消。</p>
             </div>
@@ -165,15 +167,17 @@ export const Lec12PipelineAnim: React.FC = () => {
           {hazardType === 'data' && (
             <div style={{ border: '2px solid #ea580c', borderRadius: 12, padding: 14, background: '#fff7ed' }}>
               <strong style={{ color: '#c2410c' }}>データハザード（RAW：Read After Write 依存）</strong>
-              <div style={{ display: 'grid', gridTemplateColumns: '60px repeat(5, 1fr)', gap: 4, marginTop: 10 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 900 }}>命令1</span>
-                {['IF', 'RF', 'EX(書)', 'WB', ''].map((s, i) => (
-                  <div key={i} style={{ padding: 5, textAlign: 'center', borderRadius: 5, fontSize: '0.72rem', fontWeight: 900, background: s ? '#0d9488' : 'transparent', color: '#fff' }}>{s}</div>
-                ))}
-                <span style={{ fontSize: '0.75rem', fontWeight: 900 }}>命令2</span>
-                {['', 'IF', 'STALL', 'RF(読)', 'EX'].map((s, i) => (
-                  <div key={i} className={s === 'STALL' ? 'anim-hazard' : undefined} style={{ padding: 5, textAlign: 'center', borderRadius: 5, fontSize: '0.72rem', fontWeight: 900, background: s === 'STALL' ? '#ef4444' : s ? '#0284c7' : 'transparent', color: '#fff' }}>{s}</div>
-                ))}
+              <div style={{ overflowX: 'auto', marginTop: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '52px repeat(5, 1fr)', gap: 4, minWidth: 300 }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>命令1</span>
+                  {['IF', 'RF', 'EX(書)', 'WB', ''].map((s, i) => (
+                    <div key={i} style={{ padding: '5px 2px', textAlign: 'center', borderRadius: 5, fontSize: '0.68rem', fontWeight: 900, background: s ? '#0d9488' : 'transparent', color: '#fff' }}>{s}</div>
+                  ))}
+                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>命令2</span>
+                  {['', 'IF', 'STALL', 'RF(読)', 'EX'].map((s, i) => (
+                    <div key={i} className={s === 'STALL' ? 'anim-hazard' : undefined} style={{ padding: '5px 2px', textAlign: 'center', borderRadius: 5, fontSize: '0.68rem', fontWeight: 900, background: s === 'STALL' ? '#ef4444' : s ? '#0284c7' : 'transparent', color: '#fff' }}>{s}</div>
+                  ))}
+                </div>
               </div>
               <p style={{ fontSize: '0.84rem', marginTop: 10, color: '#9a3412' }}>先行命令1がレジスタに書き込む前に命令2が読もうとする → <strong>ストール</strong>やスケジューリングで対処。</p>
             </div>
@@ -182,15 +186,17 @@ export const Lec12PipelineAnim: React.FC = () => {
           {hazardType === 'control' && (
             <div style={{ border: '2px solid #db2777', borderRadius: 12, padding: 14, background: '#fdf2f8' }}>
               <strong style={{ color: '#9d174d' }}>制御ハザード（分岐ハザード）</strong>
-              <div style={{ display: 'grid', gridTemplateColumns: '60px repeat(5, 1fr)', gap: 4, marginTop: 10 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 900 }}>JUMP</span>
-                {['IF', 'RF', 'EX(分岐)', 'WB', ''].map((s, i) => (
-                  <div key={i} style={{ padding: 5, textAlign: 'center', borderRadius: 5, fontSize: '0.72rem', fontWeight: 900, background: s ? '#db2777' : 'transparent', color: '#fff' }}>{s}</div>
-                ))}
-                <span style={{ fontSize: '0.75rem', fontWeight: 900 }}>先読み</span>
-                {['', 'IF', '破棄×', '—', '—'].map((s, i) => (
-                  <div key={i} className={s === '破棄×' ? 'anim-hazard' : undefined} style={{ padding: 5, textAlign: 'center', borderRadius: 5, fontSize: '0.72rem', fontWeight: 900, background: s === '破棄×' ? '#ef4444' : s === 'IF' ? '#94a3b8' : 'transparent', color: s === '—' ? '#94a3b8' : '#fff' }}>{s}</div>
-                ))}
+              <div style={{ overflowX: 'auto', marginTop: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '52px repeat(5, 1fr)', gap: 4, minWidth: 300 }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>JUMP</span>
+                  {['IF', 'RF', 'EX(分岐)', 'WB', ''].map((s, i) => (
+                    <div key={i} style={{ padding: '5px 2px', textAlign: 'center', borderRadius: 5, fontSize: '0.66rem', fontWeight: 900, background: s ? '#db2777' : 'transparent', color: '#fff' }}>{s}</div>
+                  ))}
+                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>先読み</span>
+                  {['', 'IF', '破棄×', '—', '—'].map((s, i) => (
+                    <div key={i} className={s === '破棄×' ? 'anim-hazard' : undefined} style={{ padding: '5px 2px', textAlign: 'center', borderRadius: 5, fontSize: '0.66rem', fontWeight: 900, background: s === '破棄×' ? '#ef4444' : s === 'IF' ? '#94a3b8' : 'transparent', color: s === '—' ? '#94a3b8' : '#fff' }}>{s}</div>
+                  ))}
+                </div>
               </div>
               <p style={{ fontSize: '0.84rem', marginTop: 10, color: '#831843' }}>分岐命令によって先読みしていた命令が無駄になる！対策は<strong>分岐命令を少なくする</strong>こと。</p>
             </div>
@@ -199,7 +205,7 @@ export const Lec12PipelineAnim: React.FC = () => {
       )}
 
       {tab === 'arch' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
+        <div className="auto-grid-cards">
           <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 12, background: '#e0f2fe' }}>
             <strong style={{ color: '#0369a1' }}>スーパーパイプライン</strong>
             <div style={{ display: 'flex', gap: 2, marginTop: 8 }}>

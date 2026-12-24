@@ -81,7 +81,7 @@ export const HomePage: React.FC<HomePageProps> = ({ progress, onNavigate }) => {
           <p style={{ fontSize: '0.94rem', color: 'var(--ink-secondary)', marginBottom: 14 }}>
             大問は以下の<strong>4形式</strong>で出題されます。全体的に「用語と特徴」「授業で扱った計算問題」を確実に解けるようにしておきましょう。
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 12 }}>
             {[
               { no: '大問1', title: '用語選択問題', desc: '文章中の空欄穴埋め＆文章が示す用語を公式＜用語群＞から選択' },
               { no: '大問2', title: '正誤選択問題（○×）', desc: '用語の入れ替え・定義の誤りを見抜く（2レベル+TLB等）' },
@@ -155,7 +155,7 @@ export const HomePage: React.FC<HomePageProps> = ({ progress, onNavigate }) => {
 
         <div className="sim-panel">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-            <div style={{ position: 'relative', flex: 1, minWidth: 220 }}>
+            <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
               <Search size={16} style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' }} />
               <input
                 type="text"
@@ -180,7 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({ progress, onNavigate }) => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 8, maxHeight: 360, overflowY: 'auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 210px), 1fr))', gap: 8, maxHeight: 360, overflowY: 'auto' }}>
             {filteredGlossary.map((g) => (
               <div
                 key={g.term}

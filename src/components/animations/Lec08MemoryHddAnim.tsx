@@ -73,7 +73,7 @@ export const Lec08MemoryHddAnim: React.FC = () => {
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 1.2fr)', gap: 16, alignItems: 'center' }}>
+          <div className="split-grid-hdd">
             {/* 回転ディスクSVG */}
             <svg viewBox="0 0 220 200" width="100%" style={{ maxWidth: 230, margin: '0 auto', display: 'block' }}>
               <g style={{ transformOrigin: '105px 100px', animation: `spinSlow ${spinDur}s linear infinite` }}>
@@ -107,14 +107,32 @@ export const Lec08MemoryHddAnim: React.FC = () => {
                 <label>平均位置決め（シーク）時間：{seekMs} ms</label>
                 <input type="range" min={2} max={40} step={1} value={seekMs} onChange={(e) => setSeekMs(Number(e.target.value))} />
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <div className="hdd-num-inputs">
                 <div className="field-group">
                   <label>1トラック容量 (kB)</label>
-                  <input type="number" className="field-input" min={1} value={trackKB} onChange={(e) => setTrackKB(Math.max(1, Number(e.target.value)))} />
+                  <input
+                    type="number"
+                    className="field-input"
+                    min={1}
+                    value={trackKB}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      if (Number.isFinite(v) && v >= 0) setTrackKB(v === 0 ? 1 : v);
+                    }}
+                  />
                 </div>
                 <div className="field-group">
                   <label>転送データ量 (kB)</label>
-                  <input type="number" className="field-input" min={1} value={dataKB} onChange={(e) => setDataKB(Math.max(1, Number(e.target.value)))} />
+                  <input
+                    type="number"
+                    className="field-input"
+                    min={1}
+                    value={dataKB}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      if (Number.isFinite(v) && v >= 0) setDataKB(v === 0 ? 1 : v);
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -165,7 +183,7 @@ export const Lec08MemoryHddAnim: React.FC = () => {
       )}
 
       {tab === 'sram' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 16 }}>
+        <div className="auto-grid-cards">
           <div style={{ border: '2px solid #0f172a', borderRadius: 14, padding: 16, background: '#e0f2fe' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
               <strong style={{ fontSize: '1.05rem', color: '#0369a1' }}>SRAM（静的）</strong>
@@ -214,7 +232,7 @@ export const Lec08MemoryHddAnim: React.FC = () => {
 
       {tab === 'hier' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', fontSize: '0.8rem', fontWeight: 900 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6, width: '100%', fontSize: '0.78rem', fontWeight: 900 }}>
             <span className="badge-fast">▲ 上ほど高速・小容量・高コスト</span>
             <span className="badge-slow">▼ 下ほど低速・大容量・低コスト</span>
           </div>
@@ -223,7 +241,7 @@ export const Lec08MemoryHddAnim: React.FC = () => {
               key={h.name}
               style={{
                 width: `${h.width}%`,
-                minWidth: 220,
+                minWidth: 'min(100%, 220px)',
                 background: h.color,
                 color: '#fff',
                 border: '2px solid #0f172a',

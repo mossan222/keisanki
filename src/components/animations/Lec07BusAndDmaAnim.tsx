@@ -67,11 +67,11 @@ export const Lec07BusAndDmaAnim: React.FC = () => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+          <div className="auto-grid-cards">
             {/* 直接制御 */}
-            <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#fff7ed' }}>
+            <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 12, background: '#fff7ed' }}>
               <strong style={{ color: '#c2410c' }}>直接制御方式（CPUがずっと拘束）</strong>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 4, marginTop: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 3, marginTop: 10 }}>
                 {[0, 1, 2, 3, 4, 5].map((i) => (
                   <div
                     key={i}
@@ -81,14 +81,17 @@ export const Lec07BusAndDmaAnim: React.FC = () => {
                       border: `2px solid ${i === tick ? '#0f172a' : '#fdba74'}`,
                       background: i <= tick ? '#f97316' : '#ffedd5',
                       color: i <= tick ? '#fff' : '#9a3412',
-                      fontSize: '0.72rem',
+                      fontSize: '0.64rem',
                       fontWeight: 900,
+                      padding: 2,
+                      textAlign: 'center',
+                      lineHeight: 1.15,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    {i < 5 ? 'I/O待ち' : '次へ'}
+                    {i < 5 ? 'I/O' : '次'}
                   </div>
                 ))}
               </div>
@@ -98,25 +101,26 @@ export const Lec07BusAndDmaAnim: React.FC = () => {
             </div>
 
             {/* DMA */}
-            <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#f0fdf4' }}>
+            <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 12, background: '#f0fdf4' }}>
               <strong style={{ color: '#15803d' }}>間接制御：DMA（CPUは別処理OK！）</strong>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 10 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '42px repeat(6, 1fr)', gap: 4, alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>CPU</span>
+                <div style={{ display: 'grid', gridTemplateColumns: '34px repeat(6, 1fr)', gap: 3, alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: 900 }}>CPU</span>
                   {[0, 1, 2, 3, 4, 5].map((i) => {
-                    const label = i === 0 ? '指示' : i === 4 ? '割込' : i === 5 ? '確認' : '別仕事';
+                    const label = i === 0 ? '指示' : i === 4 ? '割込' : i === 5 ? '確認' : '他';
                     const bg = i === 0 ? '#0284c7' : i === 4 ? '#ef4444' : '#65a30d';
                     return (
                       <div
                         key={i}
                         style={{
-                          height: 26,
+                          height: 28,
                           borderRadius: 5,
                           border: `2px solid ${i === tick ? '#0f172a' : 'transparent'}`,
                           background: i <= tick ? bg : '#dcfce7',
                           color: i <= tick ? '#fff' : '#166534',
-                          fontSize: '0.68rem',
+                          fontSize: '0.64rem',
                           fontWeight: 800,
+                          padding: 1,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -127,21 +131,22 @@ export const Lec07BusAndDmaAnim: React.FC = () => {
                     );
                   })}
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '42px repeat(6, 1fr)', gap: 4, alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 900 }}>DMA</span>
+                <div style={{ display: 'grid', gridTemplateColumns: '34px repeat(6, 1fr)', gap: 3, alignItems: 'center' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: 900 }}>DMA</span>
                   {[0, 1, 2, 3, 4, 5].map((i) => {
                     const active = i >= 1 && i <= 4;
                     return (
                       <div
                         key={i}
                         style={{
-                          height: 26,
+                          height: 28,
                           borderRadius: 5,
                           border: `2px solid ${i === tick ? '#0f172a' : 'transparent'}`,
                           background: i <= tick && active ? '#f59e0b' : '#e2e8f0',
                           color: i <= tick && active ? '#fff' : '#64748b',
-                          fontSize: '0.68rem',
+                          fontSize: '0.64rem',
                           fontWeight: 800,
+                          padding: 1,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -162,45 +167,50 @@ export const Lec07BusAndDmaAnim: React.FC = () => {
       )}
 
       {tab === 'bus' && (
-        <svg viewBox="0 0 680 230" width="100%" style={{ background: '#f8fafc', borderRadius: 12, border: '1.5px solid #cbd5e1' }}>
-          {/* 5大機能ボックス */}
-          <rect x="24" y="20" width="150" height="58" rx="10" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2.5" />
-          <text x="99" y="45" textAnchor="middle" fontWeight="900" fontSize="14">制御機能</text>
-          <text x="99" y="64" textAnchor="middle" fontSize="10.5" fill="#0369a1" fontWeight="700">全体に制御信号</text>
+        <div>
+          <div className="svg-scroll-hint">← 横にスクロールできます →</div>
+          <div className="svg-scroll-wrap">
+            <svg viewBox="0 0 680 230" width="100%" style={{ minWidth: 520, display: 'block', background: '#f8fafc', borderRadius: 12, border: '1.5px solid #cbd5e1' }}>
+              {/* 5大機能ボックス */}
+              <rect x="24" y="20" width="150" height="58" rx="10" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2.5" />
+              <text x="99" y="45" textAnchor="middle" fontWeight="900" fontSize="14">制御機能</text>
+              <text x="99" y="64" textAnchor="middle" fontSize="10.5" fill="#0369a1" fontWeight="700">全体に制御信号</text>
 
-          <rect x="210" y="20" width="150" height="58" rx="10" fill="#dbeafe" stroke="#0f172a" strokeWidth="2.5" />
-          <text x="285" y="45" textAnchor="middle" fontWeight="900" fontSize="14">演算機能</text>
-          <text x="285" y="64" textAnchor="middle" fontSize="10.5" fill="#1d4ed8" fontWeight="700">ALUで計算</text>
+              <rect x="210" y="20" width="150" height="58" rx="10" fill="#dbeafe" stroke="#0f172a" strokeWidth="2.5" />
+              <text x="285" y="45" textAnchor="middle" fontWeight="900" fontSize="14">演算機能</text>
+              <text x="285" y="64" textAnchor="middle" fontSize="10.5" fill="#1d4ed8" fontWeight="700">ALUで計算</text>
 
-          <rect x="410" y="20" width="150" height="58" rx="10" fill="#fef3c7" stroke="#0f172a" strokeWidth="2.5" />
-          <text x="485" y="45" textAnchor="middle" fontWeight="900" fontSize="14">記憶機能</text>
-          <text x="485" y="64" textAnchor="middle" fontSize="10.5" fill="#b45309" fontWeight="700">命令とデータを格納</text>
+              <rect x="410" y="20" width="150" height="58" rx="10" fill="#fef3c7" stroke="#0f172a" strokeWidth="2.5" />
+              <text x="485" y="45" textAnchor="middle" fontWeight="900" fontSize="14">記憶機能</text>
+              <text x="485" y="64" textAnchor="middle" fontSize="10.5" fill="#b45309" fontWeight="700">命令とデータを格納</text>
 
-          <rect x="110" y="158" width="170" height="52" rx="10" fill="#ecfccb" stroke="#0f172a" strokeWidth="2.5" />
-          <text x="195" y="182" textAnchor="middle" fontWeight="900" fontSize="14">入力機能</text>
-          <text x="195" y="198" textAnchor="middle" fontSize="10" fill="#3f6212" fontWeight="700">記憶へデータを送る</text>
+              <rect x="110" y="158" width="170" height="52" rx="10" fill="#ecfccb" stroke="#0f172a" strokeWidth="2.5" />
+              <text x="195" y="182" textAnchor="middle" fontWeight="900" fontSize="14">入力機能</text>
+              <text x="195" y="198" textAnchor="middle" fontSize="10" fill="#3f6212" fontWeight="700">記憶へデータを送る</text>
 
-          <rect x="370" y="158" width="170" height="52" rx="10" fill="#fce7f3" stroke="#0f172a" strokeWidth="2.5" />
-          <text x="455" y="182" textAnchor="middle" fontWeight="900" fontSize="14">出力機能</text>
-          <text x="455" y="198" textAnchor="middle" fontSize="10" fill="#9d174d" fontWeight="700">記憶から受け取る</text>
+              <rect x="370" y="158" width="170" height="52" rx="10" fill="#fce7f3" stroke="#0f172a" strokeWidth="2.5" />
+              <text x="455" y="182" textAnchor="middle" fontWeight="900" fontSize="14">出力機能</text>
+              <text x="455" y="198" textAnchor="middle" fontSize="10" fill="#9d174d" fontWeight="700">記憶から受け取る</text>
 
-          {/* 3本バス */}
-          <line x1="20" y1="100" x2="660" y2="100" stroke="#0284c7" strokeWidth="4" className="anim-dash" />
-          <text x="652" y="95" textAnchor="end" fontSize="10.5" fontWeight="900" fill="#0284c7">アドレスバス（番地指定）</text>
+              {/* 3本バス */}
+              <line x1="20" y1="100" x2="660" y2="100" stroke="#0284c7" strokeWidth="4" className="anim-dash" />
+              <text x="652" y="95" textAnchor="end" fontSize="11" fontWeight="900" fill="#0284c7">アドレスバス（番地指定）</text>
 
-          <line x1="20" y1="120" x2="660" y2="120" stroke="#f59e0b" strokeWidth="4" className="anim-dash-fast" />
-          <text x="652" y="115" textAnchor="end" fontSize="10.5" fontWeight="900" fill="#b45309">データバス（命令・データ）</text>
+              <line x1="20" y1="120" x2="660" y2="120" stroke="#f59e0b" strokeWidth="4" className="anim-dash-fast" />
+              <text x="652" y="115" textAnchor="end" fontSize="11" fontWeight="900" fill="#b45309">データバス（命令・データ）</text>
 
-          <line x1="20" y1="140" x2="660" y2="140" stroke="#65a30d" strokeWidth="3.5" className="anim-dash" />
-          <text x="652" y="135" textAnchor="end" fontSize="10.5" fontWeight="900" fill="#3f6212">コントロールライン（制御信号）</text>
+              <line x1="20" y1="140" x2="660" y2="140" stroke="#65a30d" strokeWidth="3.5" className="anim-dash" />
+              <text x="652" y="135" textAnchor="end" fontSize="11" fontWeight="900" fill="#3f6212">コントロールライン（制御信号）</text>
 
-          {/* 接続線 */}
-          <line x1="99" y1="78" x2="99" y2="140" stroke="#0f172a" strokeWidth="2" />
-          <line x1="285" y1="78" x2="285" y2="120" stroke="#0f172a" strokeWidth="2" />
-          <line x1="485" y1="78" x2="485" y2="120" stroke="#0f172a" strokeWidth="2" />
-          <line x1="195" y1="120" x2="195" y2="158" stroke="#0f172a" strokeWidth="2" />
-          <line x1="455" y1="120" x2="455" y2="158" stroke="#0f172a" strokeWidth="2" />
-        </svg>
+              {/* 接続線 */}
+              <line x1="99" y1="78" x2="99" y2="140" stroke="#0f172a" strokeWidth="2" />
+              <line x1="285" y1="78" x2="285" y2="120" stroke="#0f172a" strokeWidth="2" />
+              <line x1="485" y1="78" x2="485" y2="120" stroke="#0f172a" strokeWidth="2" />
+              <line x1="195" y1="120" x2="195" y2="158" stroke="#0f172a" strokeWidth="2" />
+              <line x1="455" y1="120" x2="455" y2="158" stroke="#0f172a" strokeWidth="2" />
+            </svg>
+          </div>
+        </div>
       )}
 
       {tab === 'addr' && (

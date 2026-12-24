@@ -4,12 +4,18 @@ import { OFFICIAL_GLOSSARY } from '../../data/glossary';
 
 interface TermPickerModalProps {
   open: boolean;
+  readOnly?: boolean;
   onSelect: (term: string) => void;
   onClose: () => void;
 }
 
-/** テスト対策PDF p.3 公式＜用語群＞（全81語）から検索・ワンクリック入力できるモーダル */
-export const TermPickerModal: React.FC<TermPickerModalProps> = ({ open, onSelect, onClose }) => {
+/** テスト対策PDF p.3 公式＜用語群＞（全81語）から検索・ワンクリック入力または閲覧確認できるモーダル */
+export const TermPickerModal: React.FC<TermPickerModalProps> = ({
+  open,
+  readOnly = false,
+  onSelect,
+  onClose,
+}) => {
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState<'all' | 'eng' | 'katakana' | 'kanji_num'>('all');
 
@@ -29,14 +35,18 @@ export const TermPickerModal: React.FC<TermPickerModalProps> = ({ open, onSelect
       <div className="modal-card anim-modal" style={{ maxWidth: 720 }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-body" style={{ paddingBottom: 42 }}>
           <div>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 900 }}>公式＜用語群＞全81語から選択</h3>
-            <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-              テスト対策資料 p.3 に掲載された用語群です（クリックで回答欄に入力）。
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 900 }}>
+              {readOnly ? '公式＜用語群＞全81語（確認用）' : '公式＜用語群＞全81語から選択'}
+            </h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+              {readOnly
+                ? 'テスト対策資料 p.3 に掲載された公式用語群です（閲覧専用）。'
+                : 'テスト対策資料 p.3 に掲載された用語群です（クリックで回答欄に入力）。'}
             </p>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-            <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
+            <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
               <Search size={15} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' }} />
               <input
                 type="text"
@@ -66,27 +76,54 @@ export const TermPickerModal: React.FC<TermPickerModalProps> = ({ open, onSelect
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 8, maxHeight: 360, overflowY: 'auto', paddingRight: 4 }}>
-            {filtered.map((entry) => (
-              <button
-                key={entry.term}
-                type="button"
-                onClick={() => {
-                  onSelect(entry.term);
-                  onClose();
-                }}
-                style={{
-                  textAlign: 'left',
-                  padding: '8px 10px',
-                  borderRadius: 10,
-                  border: '1.5px solid #cbd5e1',
-                  background: '#f8fafc',
-                }}
-              >
-                <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#0f172a' }}>{entry.term}</div>
-                <div style={{ fontSize: '0.73rem', color: '#64748b', marginTop: 2 }}>{entry.shortDef}</div>
-              </button>
-            ))}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))',
+              gap: 8,
+              flex: 1,
+              minHeight: 160,
+              maxHeight: '48vh',
+              overflowY: 'auto',
+              paddingRight: 2,
+            }}
+          >
+            {filtered.map((entry) =>
+              readOnly ? (
+                <div
+                  key={entry.term}
+                  style={{
+                    textAlign: 'left',
+                    padding: '8px 10px',
+                    borderRadius: 10,
+                    border: '1.5px solid #cbd5e1',
+                    background: '#f8fafc',
+                  }}
+                >
+                  <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#0f172a' }}>{entry.term}</div>
+                  <div style={{ fontSize: '0.73rem', color: '#64748b', marginTop: 2 }}>{entry.shortDef}</div>
+                </div>
+              ) : (
+                <button
+                  key={entry.term}
+                  type="button"
+                  onClick={() => {
+                    onSelect(entry.term);
+                    onClose();
+                  }}
+                  style={{
+                    textAlign: 'left',
+                    padding: '8px 10px',
+                    borderRadius: 10,
+                    border: '1.5px solid #cbd5e1',
+                    background: '#f8fafc',
+                  }}
+                >
+                  <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#0f172a' }}>{entry.term}</div>
+                  <div style={{ fontSize: '0.73rem', color: '#64748b', marginTop: 2 }}>{entry.shortDef}</div>
+                </button>
+              ),
+            )}
           </div>
         </div>
 

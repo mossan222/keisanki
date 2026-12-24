@@ -75,8 +75,9 @@ function buildSections(questions: StudyQuestion[]): MockExamSection[] {
 /** テスト対策PDFの例題＆予告計算問題を網羅した「セットA：本番直前・予告問題フルセット」 */
 export function createMockExamSetA(): MockExamPaper {
   const questions = pickByIds([
-    // 大問1：用語選択（テスト対策p.4例題＋各回頻出）
+    // 大問1：用語選択（テスト対策p.4/p.5例題＋各回頻出）
     'l09-ex1',
+    'l10-ex7',
     'l08-ex1',
     'l11-p1',
     'l12-ex3',
@@ -84,7 +85,8 @@ export function createMockExamSetA(): MockExamPaper {
     'l11-p2',
     'l08-p2',
     'l10-p2',
-    // 大問3：用語記述（テスト対策p.7の5大機能含む＋規格・ハザード）
+    // 大問3：用語記述（テスト対策p.7の5大機能例題＋規格・ハザード）
+    'l07-ex2',
     'l07-p3',
     'l10-p1',
     'l12-p4',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, BookmarkCheck, ClipboardCheck, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookmarkCheck, ClipboardCheck, RotateCcw, Star } from 'lucide-react';
 import { Lec07BusAndDmaAnim } from '../components/animations/Lec07BusAndDmaAnim';
 import { Lec08MemoryHddAnim } from '../components/animations/Lec08MemoryHddAnim';
 import { Lec09CpuAddressAnim } from '../components/animations/Lec09CpuAddressAnim';
@@ -33,6 +33,12 @@ export const LecturePage: React.FC<LecturePageProps> = ({
 }) => {
   const [modalItem, setModalItem] = useState<DeepDiveItem | null>(null);
   const [answers, setAnswers] = useState<Record<string, QuestionAnswerValue>>({});
+  const [resetVersion, setResetVersion] = useState(0);
+
+  const handleResetLectureQuiz = () => {
+    setAnswers({});
+    setResetVersion((v) => v + 1);
+  };
 
   const curIdx = LECTURES.findIndex((l) => l.id === lecture.id);
   const prevLec = curIdx > 0 ? LECTURES[curIdx - 1] : null;
@@ -146,10 +152,15 @@ export const LecturePage: React.FC<LecturePageProps> = ({
             <h2>{lecture.numberLabel} 演習・練習問題（全{lecture.questions.length}問）</h2>
             <div className="section-heading-bar" />
             <p>授業スライド・配布PDFの全問題を収録。その場で自動採点・解説表示できます。</p>
+            <div style={{ marginTop: 12 }}>
+              <button type="button" className="btn btn-sm" onClick={handleResetLectureQuiz}>
+                <RotateCcw size={14} /> この回の問題をすべてリセット
+              </button>
+            </div>
           </div>
           {lecture.questions.map((q) => (
             <QuestionCard
-              key={q.id}
+              key={`${q.id}-${resetVersion}`}
               question={q}
               themeColor={lecture.themeColor}
               value={answers[q.id] ?? {}}

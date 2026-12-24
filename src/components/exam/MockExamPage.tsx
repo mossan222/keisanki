@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, CheckSquare, Clock, Flame, RefreshCw, Shuffle, Target, Zap } from 'lucide-react';
+import { BookOpen, CheckSquare, Clock, Edit3, Flame, RefreshCw, RotateCcw, Shuffle, Target, Zap } from 'lucide-react';
 import { generateMockExam, MockExamMode, MockExamPaper } from '../../data/mockExam';
 import { LECTURE_MAP } from '../../data/lectures';
 import { ExamCategory, ExamScoreRecord, LectureId, StudyProgress } from '../../types/study';
@@ -27,7 +27,11 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
   const [graded, setGraded] = useState(false);
   const [latestRecord, setLatestRecord] = useState<ExamScoreRecord | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [pickerCb, setPickerCb] = useState<((term: string) => void) | null>(null);
+  const [pickerState, setPickerState] = useState<{ open: boolean; readOnly: boolean; onPick: ((term: string) => void) | null }>({
+    open: false,
+    readOnly: false,
+    onPick: null,
+  });
 
   useEffect(() => {
     if (!paper || graded) return;
@@ -38,6 +42,21 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
   const startExam = (mode: MockExamMode) => {
     const nextPaper = generateMockExam(mode, progress.wrongQuestionIds);
     setPaper(nextPaper);
+    setAnswers({});
+    setGraded(false);
+    setLatestRecord(null);
+    setElapsedSec(0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /** 入力内容を維持したまま編集・再採点可能にする */
+  const handleEditExamAgain = () => {
+    setGraded(false);
+    setLatestRecord(null);
+  };
+
+  /** 同じ問題セットのまま回答を全クリアして解き直す */
+  const handleRetrySameExam = () => {
     setAnswers({});
     setGraded(false);
     setLatestRecord(null);
@@ -116,7 +135,7 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
                 <div className="section-heading-bar" />
               </div>
 
-              <div className="chapter-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+              <div className="auto-grid-cards">
                 <button type="button" className="lecture-card" style={{ ['--card-color' as string]: '#dc2626' }} onClick={() => startExam('setA')}>
                   <div className="lecture-card-stripe" />
                   <span className="badge-predicted"><Flame size={12} /> 最優先おすすめ</span>
@@ -183,7 +202,7 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
                       {progress.examHistory.map((h) => (
                         <tr key={h.id}>
                           <td>{h.date}</td>
-                          <td style={{ fontWeight: 800 }}>{h.title}</td>
+                          <td style={{ fontWeight: 800, minWidth: 150 }}>{h.title}</td>
                           <td className="mono">{h.earned} / {h.total}</td>
                           <td className="mono" style={{ fontWeight: 900 }}>
                             {h.total > 0 ? Math.round((h.earned / h.total) * 100) : 0}%
@@ -208,9 +227,23 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
                 <span className="badge-fast">
                   <Clock size={14} /> {formatTime(elapsedSec)} / 目安{paper.recommendedMinutes}分
                 </span>
-                <button type="button" className="btn btn-sm" onClick={() => setPickerCb(() => () => {})}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setPickerState({ open: true, readOnly: true, onPick: null })}
+                >
                   <BookOpen size={14} /> 公式用語群を確認
                 </button>
+                {graded && (
+                  <>
+                    <button type="button" className="btn btn-sm" onClick={handleEditExamAgain}>
+                      <Edit3 size={14} /> 解答を修正
+                    </button>
+                    <button type="button" className="btn btn-sm" onClick={handleRetrySameExam}>
+                      <RotateCcw size={14} /> 解き直す
+                    </button>
+                  </>
+                )}
                 <button type="button" className="btn btn-sm" onClick={() => setPaper(null)}>
                   <RefreshCw size={14} /> モード選択へ
                 </button>
@@ -220,7 +253,9 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
             {latestRecord && (
               <ExamResultReport
                 record={latestRecord}
-                onRetry={() => startExam(paper.mode)}
+                onEditAgain={handleEditExamAgain}
+                onRetrySame={handleRetrySameExam}
+                onRetryNew={() => startExam(paper.mode)}
                 onJumpLecture={(id) => onNavigate(`#/lecture/${id}`)}
               />
             )}
@@ -248,7 +283,7 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
                       onChange={(next) => setAnswers((prev) => ({ ...prev, [q.id]: next }))}
                       gradedExternally={graded}
                       showLectureBadge
-                      onOpenTermPicker={(cb) => setPickerCb(() => cb)}
+                      onOpenTermPicker={(cb) => setPickerState({ open: true, readOnly: false, onPick: cb })}
                     />
                   ))}
                 </section>
@@ -272,11 +307,12 @@ export const MockExamPage: React.FC<MockExamPageProps> = ({
       </main>
 
       <TermPickerModal
-        open={pickerCb !== null}
+        open={pickerState.open}
+        readOnly={pickerState.readOnly}
         onSelect={(term) => {
-          if (pickerCb) pickerCb(term);
+          if (pickerState.onPick) pickerState.onPick(term);
         }}
-        onClose={() => setPickerCb(null)}
+        onClose={() => setPickerState({ open: false, readOnly: false, onPick: null })}
       />
     </div>
   );

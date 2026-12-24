@@ -13,11 +13,16 @@ import {
 } from './answerChecker';
 
 describe('正誤判定ユーティリティ', () => {
-  it('表記揺れ・全角半角・別名を正しく許容する', () => {
+  it('表記揺れ・全角半角・別名・語尾長音を正しく許容する', () => {
     expect(checkTermAnswer('　ｕｓｂ ', 'USB')).toBe(true);
     expect(checkTermAnswer('IEEE1284', 'IEEE 1284')).toBe(true);
     expect(checkTermAnswer('ライトバック方式', 'ライトバック', ['ライトバック方式'])).toBe(true);
     expect(checkTermAnswer('I／OマップトI／O', 'I/OマップトI/O')).toBe(true);
+    expect(checkTermAnswer('プログラムカウンター', 'プログラムカウンタ')).toBe(true);
+    expect(checkTermAnswer('命令デコーダー', '命令デコーダ')).toBe(true);
+    expect(checkTermAnswer('アキュムレーター', 'アキュムレータ')).toBe(true);
+    expect(checkTermAnswer('ー', 'なし', ['無し', '-', 'ー', '不要'])).toBe(true);
+    expect(checkTermAnswer('不要', 'なし', ['無し', '-', 'ー', '不要'])).toBe(true);
     expect(checkTermAnswer('SRAM', 'DRAM')).toBe(false);
     expect(checkTermAnswer('', 'USB')).toBe(false);
   });

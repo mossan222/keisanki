@@ -8,13 +8,15 @@ interface StickyFormulaBarProps {
   themeColor: string;
 }
 
-/** スクロール中にナビ直下に追従表示されるミニ公式カード */
+/** スクロール中にナビ直下に追従表示されるミニ公式カード（スマホ初期折りたたみ） */
 export const StickyFormulaBar: React.FC<StickyFormulaBarProps> = ({
   lectureLabel,
   formulas,
   themeColor,
 }) => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth <= 768,
+  );
 
   if (formulas.length === 0) return null;
 
@@ -40,11 +42,11 @@ export const StickyFormulaBar: React.FC<StickyFormulaBarProps> = ({
           type="button"
           className="sticky-formula-toggle"
           onClick={() => setCollapsed((c) => !c)}
-          aria-label={collapsed ? '公式を展開' : '公式を折りたたむ'}
+          aria-label={collapsed ? '公式を見る' : '公式を折りたたむ'}
         >
           {collapsed ? (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-              展開 <ChevronDown size={13} />
+              公式を見る <ChevronDown size={13} />
             </span>
           ) : (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>

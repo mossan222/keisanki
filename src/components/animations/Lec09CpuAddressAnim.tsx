@@ -72,7 +72,7 @@ export const Lec09CpuAddressAnim: React.FC = () => {
           <div>
             <h3 style={{ fontSize: '1.12rem', fontWeight: 900 }}>スクロール連動：命令実行の5段階（穴埋め例題対応）</h3>
             <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-              右のステップカードをスクロールまたはクリックすると、CPU内の主役ブロックが光ります
+              各ステップカードをスクロールまたはクリックすると、CPU内の主役ブロックが光ります
             </p>
           </div>
         </div>
@@ -137,7 +137,7 @@ export const Lec09CpuAddressAnim: React.FC = () => {
               ★本番予告（opr1=200）と練習1（opr=100）を切り替え、番地のたどり方を目で覚えよう！
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             <button
               type="button"
               className="btn btn-sm"
@@ -164,7 +164,7 @@ export const Lec09CpuAddressAnim: React.FC = () => {
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)', gap: 16, alignItems: 'start' }}>
+        <div className="split-grid-addr">
           <div className="decomp-box">
             <div className="decomp-hero">
               <span className="decomp-watermark" style={{ left: 14, color: '#0284c7' }}>EA</span>
@@ -260,7 +260,7 @@ export const Lec09CpuAddressAnim: React.FC = () => {
                 key={`${val}-${idx}`}
                 className="anim-pop"
                 style={{
-                  width: 180,
+                  width: 'min(100%, 200px)',
                   padding: '6px 12px',
                   borderRadius: 8,
                   border: '2px solid #0f172a',

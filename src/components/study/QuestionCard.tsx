@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, HelpCircle, Star, XCircle } from 'lucide-react';
+import { BookOpen, CheckCircle2, Edit3, HelpCircle, RotateCcw, Star, XCircle } from 'lucide-react';
 import { StudyQuestion } from '../../types/study';
 import { checkNumericAnswer, checkTermAnswer } from '../../utils/answerChecker';
 import { QuestionVisual } from './QuestionVisuals';
@@ -60,7 +60,7 @@ export function evaluateQuestion(
       total += 2;
       const eaUser = val?.eaMap?.[f.mode] ?? '';
       const eaOk = f.eaAnswer === 'なし'
-        ? checkTermAnswer(eaUser, 'なし', ['無し', '-'])
+        ? checkTermAnswer(eaUser, 'なし', ['無し', '-', 'ー', '不要'])
         : checkNumericAnswer(eaUser, Number(f.eaAnswer));
       const dataOk = checkNumericAnswer(val?.dataMap?.[f.mode] ?? '', Number(f.dataAnswer));
       details[`${f.mode}-ea`] = eaOk;
@@ -114,6 +114,19 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     setShowSolution(true);
     const res = evaluateQuestion(question, value);
     onGraded?.(question.id, res.isAllCorrect);
+  };
+
+  /** 入力内容を維持したまま未採点状態に戻して修正可能にする */
+  const handleEditAgain = () => {
+    setLocalGraded(false);
+    setShowSolution(false);
+  };
+
+  /** 入力内容を全クリアして最初から解き直す */
+  const handleResetAll = () => {
+    onChange({});
+    setLocalGraded(false);
+    setShowSolution(false);
   };
 
   const stateClass = !isGraded ? '' : result?.isAllCorrect ? 'state-ok' : 'state-err';
@@ -210,7 +223,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                           }}
                           value={value.map?.[bKey] ?? ''}
                           onChange={(e) => setMap(bKey, e.target.value)}
-                          disabled={isGraded && gradedExternally}
+                          disabled={isGraded}
                         >
                           <option value="">選択...</option>
                           {question.wordBank.map((w) => (
@@ -258,16 +271,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     border: `1.5px solid ${isGraded ? (ok ? '#10b981' : '#ef4444') : '#cbd5e1'}`,
                   }}
                 >
-                  <span style={{ flex: 1, minWidth: 220, fontSize: '0.91rem' }}>
+                  <span style={{ flex: '1 1 200px', minWidth: 0, fontSize: '0.91rem' }}>
                     <strong style={{ color: themeColor }}>{item.key}</strong> {item.prompt}
                   </span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, maxWidth: '100%' }}>
                     <select
                       className="field-select"
-                      style={{ padding: '5px 10px', fontSize: '0.86rem' }}
+                      style={{ padding: '5px 10px', fontSize: '0.86rem', maxWidth: '100%' }}
                       value={value.map?.[item.key] ?? ''}
                       onChange={(e) => setMap(item.key, e.target.value)}
-                      disabled={isGraded && gradedExternally}
+                      disabled={isGraded}
                     >
                       <option value="">用語を選択...</option>
                       {question.wordBank.map((w) => (
@@ -302,7 +315,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                  <span style={{ flex: 1, minWidth: 220, fontSize: '0.91rem' }}>
+                  <span style={{ flex: '1 1 200px', minWidth: 0, fontSize: '0.91rem' }}>
                     <strong style={{ color: themeColor }}>{item.key}.</strong> {item.statement}
                   </span>
                   <div style={{ display: 'flex', gap: 6 }}>
@@ -315,7 +328,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                         color: cur === true ? '#fff' : '#0f172a',
                       }}
                       onClick={() => setBool(item.key, true)}
-                      disabled={isGraded && gradedExternally}
+                      disabled={isGraded}
                     >
                       ○
                     </button>
@@ -328,7 +341,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                         color: cur === false ? '#fff' : '#0f172a',
                       }}
                       onClick={() => setBool(item.key, false)}
-                      disabled={isGraded && gradedExternally}
+                      disabled={isGraded}
                     >
                       ×
                     </button>
@@ -370,13 +383,13 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   <input
                     type="text"
                     className="field-input"
-                    style={{ flex: 1, minWidth: 180, padding: '6px 10px', fontSize: '0.88rem' }}
+                    style={{ flex: '1 1 160px', minWidth: 0, width: '100%', padding: '6px 10px', fontSize: '0.88rem' }}
                     placeholder="回答を入力..."
                     value={value.map?.[item.key] ?? ''}
                     onChange={(e) => setMap(item.key, e.target.value)}
-                    disabled={isGraded && gradedExternally}
+                    disabled={isGraded}
                   />
-                  {onOpenTermPicker && !(isGraded && gradedExternally) && (
+                  {onOpenTermPicker && !isGraded && (
                     <button
                       type="button"
                       className="btn btn-sm"
@@ -419,7 +432,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 key={opt.key}
                 type="button"
                 onClick={() => onChange({ ...value, choice: opt.key })}
-                disabled={isGraded && gradedExternally}
+                disabled={isGraded}
                 style={{
                   textAlign: 'left',
                   padding: '10px 14px',
@@ -463,7 +476,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       placeholder={f.placeholder ?? '数値を入力'}
                       value={value.map?.[f.key] ?? ''}
                       onChange={(e) => setMap(f.key, e.target.value)}
-                      disabled={isGraded && gradedExternally}
+                      disabled={isGraded}
                     />
                     {f.unit && <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>{f.unit}</span>}
                   </div>
@@ -481,20 +494,35 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
       {/* アドレッシング5方式（addressing） */}
       {question.kind === 'addressing' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 0.7fr)', gap: 14, alignItems: 'start' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: '0.84rem', fontWeight: 800 }}>
+        <div className="addressing-quiz-grid">
+          {/* スマホ専用：上部にコンパクトな主記憶メモリ表グリッド */}
+          <div className="addressing-mem-mobile" style={{ border: '2px solid #0f172a', borderRadius: 10, overflow: 'hidden', background: '#fff' }}>
+            <div style={{ background: '#0f172a', color: '#fff', fontSize: '0.75rem', fontWeight: 800, padding: '5px 10px', textAlign: 'center' }}>
+              主記憶メモリ表（アドレス：内容）
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1, background: '#cbd5e1' }}>
+              {question.memory.map((m) => (
+                <div key={m.address} style={{ background: '#fff', padding: '5px 6px', textAlign: 'center', fontSize: '0.78rem' }}>
+                  <span className="mono" style={{ fontWeight: 700, color: '#475569' }}>{m.address}:</span>{' '}
+                  <span className="mono" style={{ fontWeight: 900, color: '#0369a1' }}>{m.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, fontSize: '0.8rem', fontWeight: 800 }}>
               <span className="badge-fast">opr1 = {question.opr}</span>
               <span className="badge-slow">基底レジスタ = {question.baseReg}</span>
               <span className="badge-slow">PC = {question.pc}</span>
             </div>
             <div className="term-table-scroll">
-              <table className="term-table" style={{ fontSize: '0.85rem' }}>
+              <table className="term-table" style={{ fontSize: '0.84rem' }}>
                 <thead>
                   <tr>
-                    <th>方式</th>
-                    <th>実効アドレス</th>
-                    <th>対象データ</th>
+                    <th style={{ padding: '8px 6px' }}>方式</th>
+                    <th style={{ padding: '8px 6px' }}>実効アドレス</th>
+                    <th style={{ padding: '8px 6px' }}>対象データ</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -503,40 +531,44 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     const dOk = result?.details[`${f.mode}-data`];
                     return (
                       <tr key={f.mode}>
-                        <td style={{ fontWeight: 900 }}>{f.label}</td>
-                        <td>
+                        <td style={{ fontWeight: 900, whiteSpace: 'nowrap', padding: '8px 6px' }}>{f.label}</td>
+                        <td style={{ padding: '6px' }}>
                           <input
                             type="text"
                             className="field-input"
                             style={{
-                              width: 84,
-                              padding: '4px 8px',
+                              width: '100%',
+                              minWidth: 68,
+                              maxWidth: 110,
+                              padding: '5px 7px',
                               fontSize: '0.84rem',
                               borderColor: isGraded ? (eaOk ? '#10b981' : '#ef4444') : '#0f172a',
                             }}
                             placeholder={f.mode === 'immediate' ? 'なし' : '番地'}
                             value={value.eaMap?.[f.mode] ?? ''}
                             onChange={(e) => setEa(f.mode, e.target.value)}
-                            disabled={isGraded && gradedExternally}
+                            disabled={isGraded}
                           />
                           {isGraded && !eaOk && (
                             <div style={{ fontSize: '0.73rem', color: '#b91c1c', fontWeight: 800 }}>正:{f.eaAnswer}</div>
                           )}
                         </td>
-                        <td>
+                        <td style={{ padding: '6px' }}>
                           <input
                             type="text"
                             className="field-input"
                             style={{
-                              width: 84,
-                              padding: '4px 8px',
+                              width: '100%',
+                              minWidth: 68,
+                              maxWidth: 110,
+                              padding: '5px 7px',
                               fontSize: '0.84rem',
                               borderColor: isGraded ? (dOk ? '#10b981' : '#ef4444') : '#0f172a',
                             }}
                             placeholder="値"
                             value={value.dataMap?.[f.mode] ?? ''}
                             onChange={(e) => setData(f.mode, e.target.value)}
-                            disabled={isGraded && gradedExternally}
+                            disabled={isGraded}
                           />
                           {isGraded && !dOk && (
                             <div style={{ fontSize: '0.73rem', color: '#b91c1c', fontWeight: 800 }}>正:{f.dataAnswer}</div>
@@ -550,7 +582,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </div>
           </div>
 
-          <div style={{ border: '2px solid #0f172a', borderRadius: 10, overflow: 'hidden', background: '#fff' }}>
+          {/* PC専用：右側に縦型の主記憶メモリ表 */}
+          <div className="addressing-mem-desktop" style={{ border: '2px solid #0f172a', borderRadius: 10, overflow: 'hidden', background: '#fff' }}>
             <div style={{ background: '#0f172a', color: '#fff', fontSize: '0.76rem', fontWeight: 800, padding: '5px 10px', textAlign: 'center' }}>
               主記憶メモリ表
             </div>
@@ -574,12 +607,23 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
       )}
 
-      {/* 個別採点ボタン（講義ページ用） */}
+      {/* 個別採点ボタン（講義ページ用：答え合わせ後に修正・リセット可能） */}
       {gradedExternally === undefined && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-          <button type="button" className="btn btn-primary btn-sm" onClick={handleCheck}>
-            答え合わせ
-          </button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          {!isGraded ? (
+            <button type="button" className="btn btn-primary btn-sm" onClick={handleCheck}>
+              答え合わせ
+            </button>
+          ) : (
+            <>
+              <button type="button" className="btn btn-sm" onClick={handleEditAgain}>
+                <Edit3 size={14} /> 入力を直す
+              </button>
+              <button type="button" className="btn btn-sm" onClick={handleResetAll}>
+                <RotateCcw size={14} /> 最初から解き直す
+              </button>
+            </>
+          )}
           <button type="button" className="btn btn-sm" onClick={() => setShowSolution((s) => !s)}>
             <HelpCircle size={14} /> {showSolution ? '解説を隠す' : '解説・途中式を見る'}
           </button>

@@ -42,47 +42,52 @@ export const Lec11VirtualMemAnim: React.FC = () => {
             <button type="button" className={`sim-tab ${scenario === 'page_fault' ? 'active' : ''}`} onClick={() => setScenario('page_fault')}>③ ページフォルト</button>
           </div>
 
-          <svg viewBox="0 0 660 165" width="100%" style={{ background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: 12 }}>
-            <rect x="16" y="38" width="120" height="58" rx="8" fill="#e0e7ff" stroke="#0f172a" strokeWidth="2.5" />
-            <text x="76" y="62" textAnchor="middle" fontSize="11" fontWeight="900">論理アドレス</text>
-            <text x="76" y="80" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#4338ca">ページ番号＋オフセット</text>
+          <div>
+            <div className="svg-scroll-hint">← 横にスクロールできます →</div>
+            <div className="svg-scroll-wrap">
+              <svg viewBox="0 0 660 165" width="100%" style={{ minWidth: 520, display: 'block', background: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: 12 }}>
+                <rect x="16" y="38" width="120" height="58" rx="8" fill="#e0e7ff" stroke="#0f172a" strokeWidth="2.5" />
+                <text x="76" y="62" textAnchor="middle" fontSize="11.5" fontWeight="900">論理アドレス</text>
+                <text x="76" y="80" textAnchor="middle" fontSize="10" fontWeight="700" fill="#4338ca">ページ番号＋オフセット</text>
 
-            <rect x="176" y="20" width="120" height="62" rx="8" fill={scenario === 'tlb_hit' ? '#10b981' : '#e0f2fe'} stroke="#0f172a" strokeWidth="2.5" />
-            <text x="236" y="45" textAnchor="middle" fontSize="12" fontWeight="900" fill={scenario === 'tlb_hit' ? '#fff' : '#0369a1'}>MMU内 TLB</text>
-            <text x="236" y="63" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={scenario === 'tlb_hit' ? '#ecfdf5' : '#0284c7'}>高速キャッシュ</text>
+                <rect x="176" y="20" width="120" height="62" rx="8" fill={scenario === 'tlb_hit' ? '#10b981' : '#e0f2fe'} stroke="#0f172a" strokeWidth="2.5" />
+                <text x="236" y="45" textAnchor="middle" fontSize="12" fontWeight="900" fill={scenario === 'tlb_hit' ? '#fff' : '#0369a1'}>MMU内 TLB</text>
+                <text x="236" y="63" textAnchor="middle" fontSize="10" fontWeight="700" fill={scenario === 'tlb_hit' ? '#ecfdf5' : '#0284c7'}>高速キャッシュ</text>
 
-            <rect x="336" y="86" width="140" height="58" rx="8" fill={scenario === 'tlb_miss' ? '#0284c7' : '#fff'} stroke="#0f172a" strokeWidth="2.5" />
-            <text x="406" y="110" textAnchor="middle" fontSize="11.5" fontWeight="900" fill={scenario === 'tlb_miss' ? '#fff' : '#0f172a'}>ページテーブル</text>
-            <text x="406" y="128" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={scenario === 'tlb_miss' ? '#e0f2fe' : '#64748b'}>主記憶上に配置</text>
+                <rect x="336" y="86" width="140" height="58" rx="8" fill={scenario === 'tlb_miss' ? '#0284c7' : '#fff'} stroke="#0f172a" strokeWidth="2.5" />
+                <text x="406" y="110" textAnchor="middle" fontSize="12" fontWeight="900" fill={scenario === 'tlb_miss' ? '#fff' : '#0f172a'}>ページテーブル</text>
+                <text x="406" y="128" textAnchor="middle" fontSize="10" fontWeight="700" fill={scenario === 'tlb_miss' ? '#e0f2fe' : '#64748b'}>主記憶上に配置</text>
 
-            <rect x="514" y="20" width="130" height="58" rx="8" fill={scenario === 'page_fault' ? '#fee2e2' : '#d1fae5'} stroke="#0f172a" strokeWidth="2.5" />
-            <text x="579" y="44" textAnchor="middle" fontSize="11.5" fontWeight="900">物理アドレス</text>
-            <text x="579" y="62" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={scenario === 'page_fault' ? '#b91c1c' : '#047857'}>
-              {scenario === 'page_fault' ? '主記憶に無い！' : '実メモリへアクセス'}
-            </text>
+                <rect x="514" y="20" width="130" height="58" rx="8" fill={scenario === 'page_fault' ? '#fee2e2' : '#d1fae5'} stroke="#0f172a" strokeWidth="2.5" />
+                <text x="579" y="44" textAnchor="middle" fontSize="11.5" fontWeight="900">物理アドレス</text>
+                <text x="579" y="62" textAnchor="middle" fontSize="10" fontWeight="700" fill={scenario === 'page_fault' ? '#b91c1c' : '#047857'}>
+                  {scenario === 'page_fault' ? '主記憶に無い！' : '実メモリへアクセス'}
+                </text>
 
-            <rect x="514" y="96" width="130" height="52" rx="8" fill={scenario === 'page_fault' ? '#ef4444' : '#fef3c7'} stroke="#0f172a" strokeWidth="2.5" />
-            <text x="579" y="119" textAnchor="middle" fontSize="11" fontWeight="900" fill={scenario === 'page_fault' ? '#fff' : '#92400e'}>仮想メモリ</text>
-            <text x="579" y="135" textAnchor="middle" fontSize="9" fontWeight="700" fill={scenario === 'page_fault' ? '#fef2f2' : '#b45309'}>補助記憶（低速）</text>
+                <rect x="514" y="96" width="130" height="52" rx="8" fill={scenario === 'page_fault' ? '#ef4444' : '#fef3c7'} stroke="#0f172a" strokeWidth="2.5" />
+                <text x="579" y="119" textAnchor="middle" fontSize="11.5" fontWeight="900" fill={scenario === 'page_fault' ? '#fff' : '#92400e'}>仮想メモリ</text>
+                <text x="579" y="135" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={scenario === 'page_fault' ? '#fef2f2' : '#b45309'}>補助記憶（低速）</text>
 
-            <line x1="136" y1="62" x2="176" y2="52" stroke="#0f172a" strokeWidth="3" className="anim-dash-fast" />
-            {scenario === 'tlb_hit' && (
-              <line x1="296" y1="48" x2="514" y2="48" stroke="#10b981" strokeWidth="4" className="anim-dash-fast" />
-            )}
-            {scenario === 'tlb_miss' && (
-              <>
-                <line x1="260" y1="82" x2="336" y2="112" stroke="#0284c7" strokeWidth="3.5" className="anim-dash-fast" />
-                <line x1="476" y1="100" x2="514" y2="58" stroke="#0284c7" strokeWidth="3.5" className="anim-dash-fast" />
-              </>
-            )}
-            {scenario === 'page_fault' && (
-              <>
-                <line x1="260" y1="82" x2="336" y2="112" stroke="#ef4444" strokeWidth="3" className="anim-dash-fast" />
-                <line x1="476" y1="120" x2="514" y2="120" stroke="#ef4444" strokeWidth="4" className="anim-dash-fast" />
-                <line x1="579" y1="96" x2="579" y2="78" stroke="#f59e0b" strokeWidth="4" className="anim-dash-fast" />
-              </>
-            )}
-          </svg>
+                <line x1="136" y1="62" x2="176" y2="52" stroke="#0f172a" strokeWidth="3" className="anim-dash-fast" />
+                {scenario === 'tlb_hit' && (
+                  <line x1="296" y1="48" x2="514" y2="48" stroke="#10b981" strokeWidth="4" className="anim-dash-fast" />
+                )}
+                {scenario === 'tlb_miss' && (
+                  <>
+                    <line x1="260" y1="82" x2="336" y2="112" stroke="#0284c7" strokeWidth="3.5" className="anim-dash-fast" />
+                    <line x1="476" y1="100" x2="514" y2="58" stroke="#0284c7" strokeWidth="3.5" className="anim-dash-fast" />
+                  </>
+                )}
+                {scenario === 'page_fault' && (
+                  <>
+                    <line x1="260" y1="82" x2="336" y2="112" stroke="#ef4444" strokeWidth="3" className="anim-dash-fast" />
+                    <line x1="476" y1="120" x2="514" y2="120" stroke="#ef4444" strokeWidth="4" className="anim-dash-fast" />
+                    <line x1="579" y1="96" x2="579" y2="78" stroke="#f59e0b" strokeWidth="4" className="anim-dash-fast" />
+                  </>
+                )}
+              </svg>
+            </div>
+          </div>
 
           <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f8fafc', borderLeft: `5px solid ${activeSc.color}`, fontSize: '0.9rem' }}>
             <strong style={{ color: activeSc.color }}>{activeSc.label}</strong>
@@ -92,7 +97,7 @@ export const Lec11VirtualMemAnim: React.FC = () => {
       )}
 
       {tab === 'frag' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+        <div className="auto-grid-cards">
           <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#e0e7ff' }}>
             <strong style={{ color: '#312e81' }}>ページング方式（固定長・現在の主流）</strong>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, marginTop: 10 }}>
@@ -125,7 +130,7 @@ export const Lec11VirtualMemAnim: React.FC = () => {
       )}
 
       {tab === 'level' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+        <div className="auto-grid-cards">
           <div style={{ border: '2px solid #0f172a', borderRadius: 12, padding: 14, background: '#f8fafc' }}>
             <strong>1レベルマッピング</strong>
             <div style={{ marginTop: 10, padding: 12, borderRadius: 8, background: '#e0f2fe', border: '2px solid #0284c7', textAlign: 'center', fontWeight: 800, fontSize: '0.85rem' }}>

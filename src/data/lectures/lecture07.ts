@@ -234,5 +234,21 @@ export const lecture07: LectureData = {
       ],
       explanation: ['「127台・ツリー」＝USB、「プリンタ・パラレル」＝IEEE 1284、「HDD・シリアル」＝SATA、「電波」＝Bluetooth。'],
     },
+    {
+      id: 'l07-ex2',
+      lectureId: '07',
+      section: '演習',
+      label: '例題',
+      title: '5大機能の名称（テスト対策例題）',
+      prompt: '次の文章が示すものの名称を答えなさい。',
+      isExample: true,
+      examCategory: 'input',
+      kind: 'term_input',
+      items: [
+        { key: '1', prompt: 'キーボードなどから取得したデータを記憶機能に送る。', answer: '入力機能', accept: ['入力', '入力装置'] },
+        { key: '2', prompt: 'すべての機能に制御信号を送る。', answer: '制御機能', accept: ['制御', '制御装置'] },
+      ],
+      explanation: ['テスト対策PDF p.7 掲載の用語記述例題です。'],
+    },
   ],
 };
