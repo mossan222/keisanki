@@ -82,7 +82,13 @@ export const Lec09CpuAddressAnim: React.FC = () => {
           onStepChange={setStageIdx}
           themeColor="#0284c7"
           visual={
-            <svg viewBox="0 0 420 270" width="100%" style={{ background: '#f8fafc', border: '2px solid #0f172a', borderRadius: 14 }}>
+            <svg
+              viewBox="0 0 420 270"
+              width="420"
+              height="270"
+              className="scrolly-visual-svg"
+              style={{ display: 'block', background: '#f8fafc', border: '2px solid #0f172a', borderRadius: 14 }}
+            >
               {/* 主記憶 */}
               <rect x="278" y="24" width="120" height="222" rx="10" fill={stageIdx === 0 || stageIdx === 3 ? '#fef3c7' : '#fff'} stroke="#0f172a" strokeWidth="2.5" />
               <text x="338" y="48" textAnchor="middle" fontWeight="900" fontSize="13">主記憶</text>
