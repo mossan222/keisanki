@@ -1,0 +1,6 @@
+# 依存関係・ビルド成果物
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store

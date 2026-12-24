@@ -1,0 +1,71 @@
+/* 計算機工学I（OD50）デザイントークン
+ * 参考：朝日新聞デジタル「ABC予想」特集 方眼ノート＋概念色分け＋章カラー設計
+ */
+
+:root {
+  /* ベースカラー（方眼ノート＋高コントラスト本文） */
+  --bg-page: #ffffff;
+  --bg-grid-line: rgba(15, 23, 42, 0.055);
+  --bg-surface: #ffffff;
+  --bg-muted: #f8fafc;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --border-strong: #0f172a;
+  --border-soft: #cbd5e1;
+  --border-subtle: #e2e8f0;
+
+  /* 概念別の色固定（Color Coding） */
+  /* シアン：高速・CPU・制御・アドレス・ヒット・たし算的軸 */
+  --concept-fast: #0ea5e9;
+  --concept-fast-dark: #0369a1;
+  --concept-fast-soft: #e0f2fe;
+  --concept-fast-border: #38bdf8;
+
+  /* アンバー/オレンジ：低速・大容量・データ・補助記憶・ミス */
+  --concept-slow: #f59e0b;
+  --concept-slow-dark: #b45309;
+  --concept-slow-soft: #fef3c7;
+  --concept-slow-border: #fbbf24;
+
+  /* ステータス */
+  --status-ok: #10b981;
+  --status-ok-dark: #047857;
+  --status-ok-soft: #d1fae5;
+  --status-err: #ef4444;
+  --status-err-dark: #b91c1c;
+  --status-err-soft: #fee2e2;
+
+  /* 章（回）別テーマカラー */
+  --theme-top: #1e293b;
+  --theme-07: #65a30d;
+  --theme-08: #ea580c;
+  --theme-09: #0284c7;
+  --theme-10: #db2777;
+  --theme-11: #4338ca;
+  --theme-12: #0d9488;
+  --theme-exam: #dc2626;
+
+  /* ボタン・アクセント（深掘りモーダル等） */
+  --cta-orange: #f97316;
+  --cta-orange-dark: #c2410c;
+
+  /* タイポグラフィ */
+  --font-sans: 'Zen Kaku Gothic New', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', 'Zen Kaku Gothic New', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* レイアウト幅・影・角丸 */
+  --width-prose: 760px;
+  --width-wide: 920px;
+  --width-nav: 1120px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-hard: 4px 4px 0 #0f172a;
+  --shadow-hard-sm: 2px 2px 0 #0f172a;
+  --shadow-nav: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --nav-height: 58px;
+}
